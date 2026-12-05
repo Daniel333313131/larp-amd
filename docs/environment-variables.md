@@ -49,6 +49,13 @@ Set these in `Larp\bin\launch.ps1` (or in your shell before running `larp.exe ru
 | `LARP_MOUSE_CAMERA` | `direct`, `1`, `native` | unset (right stick) | Opt-in direct 1:1 mouse camera (no stick deadzone/smoothing) ported from Darner; `LARP_MOUSE_CAMERA_SENS` sets radians per mouse count (default `0.0015`). |
 | `LARP_MAP_MOUSE` | `0` to disable | on (mouse & keyboard) | Mouse on the world map: click = waypoint, drag = pan, wheel = zoom, right click = back. |
 | `LARP_FIRST_PERSON` | `0`, `1` | `0` | The title's own first-person view (also the `F10` `first_person` row and `F7` in game). Game build 1.0.2.1 only. |
+| `LARP_FSR_PROXY` | `0`, `1` | `0` | Opt in to FidelityFX swap-chain pacing for FSR frame generation on supported SDR output. Takes effect at launch. |
+
+### Testing FidelityFX swap-chain pacing
+
+For the packaged launcher, add `$env:LARP_FSR_PROXY = '1'` in `bin\launch.ps1` after it clears inherited `LARP_*` variables and before it starts `larp.exe`.
+Start the game, then select FSR as the frame generator and 2× frame generation in F10. Check for `FSR proxy: AMD swap chain enabled` in the game log.
+The bracketed F9 rate uses the swap chain's presentation count while the proxy is generating FSR frames. Leave the variable unset or set it to `0` before launch to use the default presentation path.
 
 ### Mods, AMD Workarounds, Performance & Diagnostics
 | Variable | Values | Default | Description |
