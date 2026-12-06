@@ -1564,6 +1564,7 @@ pub(crate) fn present(
                     up,
                     right,
                     forward,
+                    hudless: hudless.as_ref(),
                 };
                 failure = proxy.prepare(list, &frame, wanted.flags).err();
             } else if let Some(feature) = &feature {
