@@ -32,7 +32,7 @@ pub const EPOCH: u32 = 2;
 /// says which a host takes). Raised for a change to what that path makes.
 pub const REVISIONS: &[(&str, u32)] = &[
     // Native float-to-half conversion on devices that passed the probe.
-    ("native_half", 2),
+    ("native_half", 3),
     // Programs lowered with the forms for 32-lane waves (`host_uses_wave32`).
     ("wave32", 1),
     // A host of 64-lane waves retrying with the 32-lane forms what does not
@@ -54,6 +54,10 @@ pub const REVISIONS: &[(&str, u32)] = &[
     // AMD: a test made again behind a "not found" join folded away
     // (`bitcode::opt` `Module::thread`).
     ("amd_repeated_tests", 1),
+    // AMD-native max_min/med3/arcp rcp and fast v_mul_legacy_f32 lowering.
+    ("amd_fast_math", 1),
+    ("fast_legacy_mul", 1),
+    ("native_half_ops", 1),
 ];
 
 /// Whether this host takes the path of the revision named `name`; one not
@@ -71,6 +75,9 @@ fn takes(name: &str) -> bool {
         "mesh_edge_flags" => super::mesh_edge_flags(),
         "amd_split_joins" => lower::host_is_amd(),
         "amd_repeated_tests" => lower::host_is_amd(),
+        "amd_fast_math" => lower::host_is_amd(),
+        "fast_legacy_mul" => lower::fast_legacy_mul(),
+        "native_half_ops" => super::half_convert::native_ops(),
         _ => true,
     }
 }
