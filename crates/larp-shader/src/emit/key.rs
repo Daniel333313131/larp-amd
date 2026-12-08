@@ -54,10 +54,11 @@ pub const REVISIONS: &[(&str, u32)] = &[
     // AMD: a test made again behind a "not found" join folded away
     // (`bitcode::opt` `Module::thread`).
     ("amd_repeated_tests", 1),
-    // AMD-native max_min/med3/arcp rcp and fast v_mul_legacy_f32 lowering.
+    // AMD-native med3/arcp rcp lowering.
     ("amd_fast_math", 1),
     ("fast_legacy_mul", 1),
     ("native_half_ops", 1),
+    ("native_min_max", 1),
 ];
 
 /// Whether this host takes the path of the revision named `name`; one not
@@ -78,6 +79,7 @@ fn takes(name: &str) -> bool {
         "amd_fast_math" => lower::host_is_amd(),
         "fast_legacy_mul" => lower::fast_legacy_mul(),
         "native_half_ops" => super::half_convert::native_ops(),
+        "native_min_max" => super::half_convert::native_min_max(),
         _ => true,
     }
 }
