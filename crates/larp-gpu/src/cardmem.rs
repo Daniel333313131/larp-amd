@@ -181,8 +181,8 @@ fn look() -> (Option<Figures>, u64) {
 /// together, however much room the card has.
 pub(crate) const SPARE_MOST: u64 = 1 << 30;
 /// The bytes of empty heaps the pools keep together however tight the card
-/// is: the two heaps emptied last.
-pub(crate) const SPARE_LEAST: u64 = 2 * crate::texheap::BLOCK;
+/// is: 128 MiB, the heaps emptied last (two at the allocator's 64 MiB).
+pub(crate) const SPARE_LEAST: u64 = 128 << 20;
 
 /// How many bytes of empty heaps the streamed textures' pools keep
 /// together, by the card's room: half of what the use other than the
